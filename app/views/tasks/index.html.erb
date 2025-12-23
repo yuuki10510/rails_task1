@@ -1,0 +1,53 @@
+<%= render "shared/partial" %>
+
+<h3>予定一覧</h3>
+
+<% if flash[:notice] %>
+  <p class="notice"><%= flash[:notice] %></p>
+<% end %>
+
+<button><%= link_to "新規登録", :new_task %></button>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>タイトル</th>
+      <th>開始日</th>
+      <th>終了日</th>
+      <th>終日</th>
+      <th>更新日時</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @tasks.each do |task| %>
+      <tr>
+        <td><%= task.id %></td>
+        <td><%= task.title %></td>
+        <td><%= task.start_date %></td>
+        <td><%= task.end_date %></td>
+        <td><%= task.all_day ? '◯': '' %></td>
+        <td><%= task.updated_at.to_fs(:datetime_jp) %></td>
+        <td><%= link_to "詳細", task %></td>
+        <td><%= link_to "編集", [:edit, task] %></td>
+        <td><%= link_to "削除",  task, data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+
+
+</table>
+
+<tfoot>
+   <tr>
+    <td >予定合計数</td>
+    <td><%= @tasks.count %></td>
+   </tr>
+</tfoot>
+
+
+

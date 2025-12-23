@@ -2,7 +2,7 @@
 require "fileutils"
 
 APP_ROOT = File.expand_path("..", __dir__)
-APP_NAME = "scheduleapp"
+APP_NAME = "taskapp1"
 
 def system!(*args)
   system(*args, exception: true)
